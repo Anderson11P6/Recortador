@@ -17,7 +17,7 @@ A modern, cyberpunk-styled web application for YouTube audio conversion and audi
 ```
 /
 ├── backend/
-│   └── app.py          # Flask API server
+│   └── app.py          # Flask API server (port 8000)
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
@@ -29,9 +29,10 @@ A modern, cyberpunk-styled web application for YouTube audio conversion and audi
 │   │   ├── main.jsx
 │   │   └── index.css
 │   ├── vite.config.js
-│   └── tailwind.config.js
+│   ├── tailwind.config.js
+│   └── postcss.config.js
 └── static/
-    └── temp/           # Temporary audio files
+    └── temp/           # Temporary audio files (auto-cleaned)
 ```
 
 ## API Endpoints
@@ -47,8 +48,11 @@ A modern, cyberpunk-styled web application for YouTube audio conversion and audi
 
 ## Running the Application
 The application runs two servers:
-- Backend: Flask on port 5001
+- Backend: Flask on port 8000
 - Frontend: Vite dev server on port 5000
 
 ## Recent Changes
 - Initial project setup (November 2025)
+- Implemented all three tabs with full functionality
+- Added cyberpunk styling with glassmorphism effects
+- Integrated WaveSurfer.js for waveform visualization
