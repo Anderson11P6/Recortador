@@ -24,21 +24,35 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen relative">
+    <div className="min-h-screen flex flex-col">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-600/20 rounded-full blur-[100px]"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-600/10 rounded-full blur-[120px]"></div>
+        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[150px] animate-pulse-slow"></div>
+        <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-cyan-600/20 rounded-full blur-[150px] animate-pulse-slow"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-pink-600/10 rounded-full blur-[180px]"></div>
+        
+        <div 
+          className="absolute inset-0 opacity-[0.02]"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
+            backgroundSize: '40px 40px'
+          }}
+        ></div>
       </div>
 
       <Toaster
-        position="top-right"
+        position="top-center"
         toastOptions={{
+          duration: 4000,
           style: {
-            background: 'rgba(15, 15, 25, 0.9)',
+            background: 'rgba(10, 10, 20, 0.95)',
             color: '#e2e8f0',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(10px)',
+            border: '1px solid rgba(6, 182, 212, 0.3)',
+            backdropFilter: 'blur(20px)',
+            borderRadius: '12px',
+            padding: '16px 24px',
+            fontFamily: 'Rajdhani, sans-serif',
+            fontSize: '16px',
+            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
           },
           success: {
             iconTheme: {
@@ -55,22 +69,30 @@ function App() {
         }}
       />
 
-      <div className="relative z-10">
+      <div className="relative z-10 flex flex-col flex-1">
         <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
         
-        <main className="container mx-auto px-4 py-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
-              {renderContent()}
-            </motion.div>
-          </AnimatePresence>
+        <main className="flex-1 flex items-start justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+          <div className="w-full max-w-4xl">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 30, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.98 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+              >
+                {renderContent()}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </main>
+
+        <footer className="relative z-10 py-6 text-center">
+          <p className="text-gray-500 text-sm">
+            AudioForge &copy; 2025 &bull; Convert &bull; Trim &bull; Clip
+          </p>
+        </footer>
       </div>
     </div>
   )

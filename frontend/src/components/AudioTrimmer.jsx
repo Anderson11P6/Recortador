@@ -86,10 +86,10 @@ function AudioTrimmer() {
         waveColor: '#06b6d4',
         progressColor: '#ec4899',
         cursorColor: '#ffffff',
-        barWidth: 2,
+        barWidth: 3,
         barRadius: 3,
         cursorWidth: 2,
-        height: 120,
+        height: 100,
         barGap: 2,
         responsive: true,
         normalize: true,
@@ -106,7 +106,7 @@ function AudioTrimmer() {
         activeRegionRef.current = regionsRef.current.addRegion({
           start: 0,
           end: audioDuration,
-          color: 'rgba(236, 72, 153, 0.2)',
+          color: 'rgba(236, 72, 153, 0.25)',
           drag: true,
           resize: true
         })
@@ -189,149 +189,154 @@ function AudioTrimmer() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <motion.div
-        className="glassmorphism rounded-2xl p-8"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="text-center mb-8">
-          <h2 className="font-cyber text-3xl font-bold gradient-text mb-2">
-            Audio Trimmer
-          </h2>
-          <p className="text-gray-400">
-            Upload an audio file and trim it to the perfect length
-          </p>
+    <motion.div
+      className="glassmorphism card-glow rounded-3xl p-6 sm:p-8 lg:p-10"
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="text-center mb-10">
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 mb-6 border border-cyan-500/20">
+          <span className="text-4xl">✂️</span>
         </div>
+        <h2 className="font-cyber text-2xl sm:text-3xl lg:text-4xl font-bold gradient-text mb-3">
+          Audio Trimmer
+        </h2>
+        <p className="text-gray-400 text-lg max-w-md mx-auto">
+          Upload an audio file and trim it to the perfect length
+        </p>
+      </div>
 
-        {!fileId ? (
-          <div
-            {...getRootProps()}
-            className={`dropzone rounded-2xl p-12 text-center cursor-pointer transition-all duration-300 ${
-              isDragActive ? 'active' : ''
-            }`}
-          >
-            <input {...getInputProps()} />
-            {isLoading ? (
-              <div className="flex flex-col items-center gap-4">
-                <svg className="animate-spin h-12 w-12 text-cyan-400" viewBox="0 0 24 24">
+      {!fileId ? (
+        <div
+          {...getRootProps()}
+          className={`dropzone p-10 sm:p-14 text-center cursor-pointer ${
+            isDragActive ? 'active' : ''
+          }`}
+        >
+          <input {...getInputProps()} />
+          {isLoading ? (
+            <div className="flex flex-col items-center gap-5">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-cyan-500 flex items-center justify-center animate-pulse">
+                <svg className="animate-spin h-8 w-8 text-white" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                 </svg>
-                <span className="text-gray-400">Uploading...</span>
               </div>
-            ) : (
-              <div className="flex flex-col items-center gap-4">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-pink-500/20 to-cyan-500/20 flex items-center justify-center">
-                  <span className="text-4xl">📁</span>
-                </div>
-                <div>
-                  <p className="text-lg text-white mb-1">
-                    {isDragActive ? 'Drop your audio file here' : 'Drag & drop an audio file'}
-                  </p>
-                  <p className="text-sm text-gray-400">
-                    or click to browse (MP3, WAV, OGG, M4A, FLAC, AAC)
-                  </p>
-                </div>
+              <span className="text-gray-300 font-medium text-lg">Uploading...</span>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-5">
+              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center border border-cyan-500/20">
+                <span className="text-5xl">📁</span>
               </div>
-            )}
-          </div>
-        ) : (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between p-4 glassmorphism-light rounded-xl">
-              <div className="flex items-center gap-3">
+              <div>
+                <p className="text-xl text-white font-semibold mb-2">
+                  {isDragActive ? 'Drop your audio file here' : 'Drag & drop an audio file'}
+                </p>
+                <p className="text-gray-400">
+                  or click to browse (MP3, WAV, OGG, M4A, FLAC, AAC)
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-8">
+          <div className="glassmorphism-light rounded-2xl p-5 flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500/20 to-cyan-500/20 flex items-center justify-center border border-pink-500/20">
                 <span className="text-2xl">🎵</span>
-                <div>
-                  <p className="font-medium text-white">{file?.name}</p>
-                  <p className="text-sm text-gray-400">Duration: {formatTime(duration)}</p>
-                </div>
-              </div>
-              <button
-                onClick={handleReset}
-                className="text-gray-400 hover:text-pink-400 transition-colors"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="waveform-container neon-border rounded-xl">
-              <div ref={waveformRef} className="w-full" />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <motion.button
-                onClick={handlePlayPause}
-                className="w-14 h-14 rounded-full bg-gradient-to-r from-pink-500 to-cyan-500 flex items-center justify-center text-2xl text-white neon-glow-cyan"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                {isPlaying ? '⏸' : '▶'}
-              </motion.button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm text-gray-400 mb-2">Start Time</label>
-                <input
-                  type="text"
-                  value={formatTime(startTime)}
-                  onChange={(e) => {
-                    const time = parseTime(e.target.value)
-                    if (!isNaN(time) && time >= 0 && time < endTime) {
-                      setStartTime(time)
-                    }
-                  }}
-                  className="w-full px-4 py-3 rounded-xl input-cyber font-mono"
-                />
               </div>
               <div>
-                <label className="block text-sm text-gray-400 mb-2">End Time</label>
-                <input
-                  type="text"
-                  value={formatTime(endTime)}
-                  onChange={(e) => {
-                    const time = parseTime(e.target.value)
-                    if (!isNaN(time) && time > startTime && time <= duration) {
-                      setEndTime(time)
-                    }
-                  }}
-                  className="w-full px-4 py-3 rounded-xl input-cyber font-mono"
-                />
+                <p className="font-semibold text-white text-lg">{file?.name}</p>
+                <p className="text-gray-400">Duration: {formatTime(duration)}</p>
               </div>
             </div>
-
-            <div className="text-center text-sm text-gray-400">
-              Selected duration: {formatTime(endTime - startTime)}
-            </div>
-
-            <motion.button
-              onClick={handleTrim}
-              disabled={isTrimming}
-              className={`w-full py-4 rounded-xl font-cyber font-bold text-lg btn-cyber ${
-                isTrimming
-                  ? 'bg-gray-700 cursor-not-allowed text-gray-400'
-                  : 'bg-gradient-to-r from-pink-500 to-cyan-500 hover:from-pink-600 hover:to-cyan-600 text-white neon-glow-pink'
-              }`}
-              whileHover={!isTrimming ? { scale: 1.02 } : {}}
-              whileTap={!isTrimming ? { scale: 0.98 } : {}}
+            <button
+              onClick={handleReset}
+              className="btn-secondary"
             >
-              {isTrimming ? (
-                <span className="flex items-center justify-center gap-2">
-                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                  </svg>
-                  Trimming...
-                </span>
-              ) : (
-                'Crop & Download'
-              )}
+              ✕ Remove
+            </button>
+          </div>
+
+          <div className="waveform-container">
+            <div ref={waveformRef} className="w-full" />
+          </div>
+
+          <div className="flex justify-center">
+            <motion.button
+              onClick={handlePlayPause}
+              className="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-cyan-500 flex items-center justify-center text-3xl text-white neon-glow-cyan"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+            >
+              {isPlaying ? '⏸' : '▶'}
             </motion.button>
           </div>
-        )}
-      </motion.div>
-    </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label className="section-title">Start Time</label>
+              <input
+                type="text"
+                value={formatTime(startTime)}
+                onChange={(e) => {
+                  const time = parseTime(e.target.value)
+                  if (!isNaN(time) && time >= 0 && time < endTime) {
+                    setStartTime(time)
+                  }
+                }}
+                className="input-cyber font-mono text-center"
+              />
+            </div>
+            <div>
+              <label className="section-title">End Time</label>
+              <input
+                type="text"
+                value={formatTime(endTime)}
+                onChange={(e) => {
+                  const time = parseTime(e.target.value)
+                  if (!isNaN(time) && time > startTime && time <= duration) {
+                    setEndTime(time)
+                  }
+                }}
+                className="input-cyber font-mono text-center"
+              />
+            </div>
+          </div>
+
+          <div className="glassmorphism-light rounded-xl p-4 text-center">
+            <span className="text-gray-400">Selected duration: </span>
+            <span className="font-cyber text-cyan-400 font-bold">{formatTime(endTime - startTime)}</span>
+          </div>
+
+          <motion.button
+            onClick={handleTrim}
+            disabled={isTrimming}
+            className="btn-primary w-full text-lg"
+            whileHover={!isTrimming ? { scale: 1.02 } : {}}
+            whileTap={!isTrimming ? { scale: 0.98 } : {}}
+          >
+            {isTrimming ? (
+              <span className="flex items-center justify-center gap-3">
+                <svg className="animate-spin h-6 w-6" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                </svg>
+                Trimming...
+              </span>
+            ) : (
+              <>
+                <span>✂️</span>
+                Crop & Download
+              </>
+            )}
+          </motion.button>
+        </div>
+      )}
+    </motion.div>
   )
 }
 
