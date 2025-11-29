@@ -268,6 +268,48 @@ body {
   animation: fadeIn 0.5s ease-out;
 }
 
+
+/* Performance Mode - Disable heavy effects */
+body.performance-mode * {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.performance-mode .glassmorphism,
+body.performance-mode .glassmorphism-light {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(10, 10, 20, 0.95) !important;
+}
+
+body.performance-mode .card-glow::before {
+  display: none;
+}
+
+body.performance-mode .neon-glow-pink,
+body.performance-mode .neon-glow-cyan {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.performance-mode .btn-primary {
+  background: linear-gradient(135deg, #ec4899, #a855f7) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.performance-mode .btn-primary::before {
+  display: none;
+}
+
+body.performance-mode .progress-bar {
+  animation: none !important;
+  background: linear-gradient(90deg, #ec4899, #06b6d4) !important;
+}
+
+body.performance-mode .waveform-container {
+  backdrop-filter: none !important;
+}
+
+
 @keyframes fadeIn {
   from {
     opacity: 0;

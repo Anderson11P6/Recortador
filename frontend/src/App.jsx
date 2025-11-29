@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
@@ -9,6 +9,19 @@ import './index.css'
 
 function App() {
   const [activeTab, setActiveTab] = useState('converter')
+  const [performanceMode, setPerformanceMode] = useState(() => {
+    const saved = localStorage.getItem('performanceMode')
+    return saved ? JSON.parse(saved) : false
+  })
+
+  useEffect(() => {
+    localStorage.setItem('performanceMode', JSON.stringify(performanceMode))
+    if (performanceMode) {
+      document.body.classList.add('performance-mode')
+    } else {
+      document.body.classList.remove('performance-mode')
+    }
+  }, [performanceMode])
 
   const renderContent = () => {
     switch (activeTab) {
@@ -25,19 +38,34 @@ function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[150px] animate-pulse-slow"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-cyan-600/20 rounded-full blur-[150px] animate-pulse-slow"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-pink-600/10 rounded-full blur-[180px]"></div>
-        
-        <div 
-          className="absolute inset-0 opacity-[0.02]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
-            backgroundSize: '40px 40px'
-          }}
-        ></div>
-      </div>
+      <button
+        onClick={() => setPerformanceMode(!performanceMode)}
+        className="fixed top-4 right-4 z-50 px-4 py-2 rounded-lg font-medium transition-all duration-300"
+        style={{
+          background: performanceMode ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.2)',
+          border: performanceMode ? '1px solid rgba(34, 197, 94, 0.4)' : '1px solid rgba(239, 68, 68, 0.4)',
+          color: performanceMode ? '#22c55e' : '#ef4444'
+        }}
+        title={performanceMode ? 'Modo Performance Ativo' : 'Ativar Modo Performance'}
+      >
+        {performanceMode ? '⚡ Performance' : '🎨 Efeitos'}
+      </button>
+
+      {!performanceMode && (
+        <div className="fixed inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[150px] animate-pulse-slow"></div>
+          <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-cyan-600/20 rounded-full blur-[150px] animate-pulse-slow"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-pink-600/10 rounded-full blur-[180px]"></div>
+          
+          <div 
+            className="absolute inset-0 opacity-[0.02]"
+            style={{
+              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
+              backgroundSize: '40px 40px'
+            }}
+          ></div>
+        </div>
+      )}
 
       <Toaster
         position="top-center"
