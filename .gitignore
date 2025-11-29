@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pythonlibs/
+
+# Build outputs
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.production
+*.pyc
+__pycache__/
+
+# Temp files
+static/temp/
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+*.aac
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vite
+*.local
+
+# Python
+*.egg-info/
+.eggs/
