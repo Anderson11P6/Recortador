@@ -1,16 +1,13 @@
+@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root {
-  --cyber-dark: #0a0a0f;
-  --cyber-darker: #050508;
-  --cyber-purple: #9333ea;
-  --cyber-pink: #ec4899;
-  --cyber-cyan: #06b6d4;
-  --cyber-blue: #3b82f6;
+@theme {
+  --color-cyber-dark: #0a0a0f;
+  --color-cyber-darker: #050508;
+  --color-cyber-purple: #9333ea;
+  --color-cyber-pink: #ec4899;
+  --color-cyber-cyan: #06b6d4;
+  --color-cyber-blue: #3b82f6;
 }
 
 * {
@@ -47,8 +44,8 @@ body {
 
 .neon-border {
   border: 1px solid transparent;
-  background: linear-gradient(var(--cyber-dark), var(--cyber-dark)) padding-box,
-              linear-gradient(135deg, var(--cyber-pink), var(--cyber-cyan)) border-box;
+  background: linear-gradient(#0a0a0f, #0a0a0f) padding-box,
+              linear-gradient(135deg, #ec4899, #06b6d4) border-box;
 }
 
 .neon-glow-pink {
@@ -76,7 +73,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--cyber-pink), var(--cyber-cyan));
+  background: linear-gradient(135deg, #ec4899, #06b6d4);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -107,16 +104,21 @@ body {
   background: rgba(15, 15, 25, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease;
+  color: #e2e8f0;
+}
+
+.input-cyber::placeholder {
+  color: rgba(148, 163, 184, 0.6);
 }
 
 .input-cyber:focus {
   outline: none;
-  border-color: var(--cyber-cyan);
+  border-color: #06b6d4;
   box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
 }
 
 .progress-bar {
-  background: linear-gradient(90deg, var(--cyber-pink), var(--cyber-purple), var(--cyber-cyan));
+  background: linear-gradient(90deg, #ec4899, #9333ea, #06b6d4);
   background-size: 200% 100%;
   animation: gradient-shift 2s ease infinite;
 }
@@ -134,7 +136,7 @@ body {
 
 .dropzone:hover,
 .dropzone.active {
-  border-color: var(--cyber-cyan);
+  border-color: #06b6d4;
   background: rgba(6, 182, 212, 0.1);
 }
 
@@ -154,17 +156,17 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, var(--cyber-pink), var(--cyber-cyan));
+  background: linear-gradient(135deg, #ec4899, #06b6d4);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, var(--cyber-cyan), var(--cyber-pink));
+  background: linear-gradient(135deg, #06b6d4, #ec4899);
 }
 
 .tab-active {
   background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(6, 182, 212, 0.2));
-  border-bottom: 2px solid var(--cyber-cyan);
+  border-bottom: 2px solid #06b6d4;
 }
 
 .animate-fade-in {
